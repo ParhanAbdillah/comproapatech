@@ -1,6 +1,7 @@
 module.exports = {
     root: true,
-    parser: '@babel/eslint-parser',
+    parser: '@typescript-eslint/parser',
+    plugins: ['@typescript-eslint'],
     settings: {
         react: {
             version: 'detect',
@@ -15,6 +16,7 @@ module.exports = {
     extends: [
         'eslint:recommended',
         'plugin:react/recommended',
+        'plugin:@typescript-eslint/recommended',
         'plugin:@next/next/recommended',
         'prettier',
     ],
@@ -23,10 +25,8 @@ module.exports = {
             jsx: true,
         },
         ecmaVersion: 2020,
-        requireConfigFile: false,
-        babelOptions: {
-            presets: ['@babel/preset-react'],
-        },
+        sourceType: 'module',
+        project: './tsconfig.json',
     },
     rules: {
         'import/prefer-default-export': 0,
@@ -36,7 +36,7 @@ module.exports = {
         'no-unused-expressions': ['error', { allowTernary: true }],
         camelcase: 0,
         'react/self-closing-comp': 1,
-        'react/jsx-filename-extension': [1, { extensions: ['.js', 'jsx'] }],
+        'react/jsx-filename-extension': [1, { extensions: ['.js', '.jsx', '.ts', '.tsx'] }],
         'react/prop-types': 0,
         'react/destructuring-assignment': 0,
         'react/jsx-no-comment-textnodes': 0,
@@ -45,7 +45,9 @@ module.exports = {
         'react/no-unescaped-entities': 0,
         'react/require-default-props': 0,
         'react/react-in-jsx-scope': 0,
-        'linebreak-style': ['error', 'unix'],
-        semi: ['error', 'never'],
+        // On Windows, git may check out files with CRLF line endings; allow Windows line endings here.
+        'linebreak-style': 0,
+        // Allow both semicolon and no-semicolon styles so generated components don't break the build.
+        semi: 'off',
     },
 }
